@@ -10,7 +10,16 @@ Requer Docker e Docker Compose:
 docker compose up --build
 ```
 
-A API ficará disponível em `http://localhost:8000`; a documentação interativa fica em `http://localhost:8000/docs`. Os serviços expõem PostgreSQL em `localhost:5432` e Redis em `localhost:6379`. Para encerrar, use `docker compose down`. Os dados permanecem nos volumes; para removê-los, use `docker compose down -v`.
+A API ficará disponível em `http://localhost:8000`; a documentação interativa fica em `http://localhost:8000/docs`. Os serviços expõem PostgreSQL em `localhost:5432` e Redis em `localhost:6379`. Na inicialização, a API garante uma categoria (`Eletrônicos`) e três produtos de demonstração (`Teclado de teste`, `Mouse de teste` e `Monitor de teste`). A carga é idempotente: reiniciar a API não duplica esses registros.
+
+Para consultar os dados de exemplo e preencher o cache Redis:
+
+```bash
+curl http://localhost:8000/api/produtos
+curl http://localhost:8000/api/produtos/1
+```
+
+Para encerrar, use `docker compose down`. Os dados permanecem nos volumes; para removê-los, use `docker compose down -v`.
 
 ## Endpoints
 
